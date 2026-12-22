@@ -20,7 +20,7 @@ export const faqs: Faq[] = [
   },
   {
     question: "Which macOS versions are supported?",
-    answer: "WailBrew runs on macOS 12 (Monterey) and later.",
+    answer: "WailBrew runs on macOS 13 (Ventura) and later.",
   },
   {
     question: "How is WailBrew different from Cakebrew?",

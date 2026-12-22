@@ -150,7 +150,7 @@ export const Hero = () => {
         </div>
 
         <p className="text-sm text-muted-foreground mb-14">
-          macOS 12+ · Apple Silicon &amp; Intel · Signed &amp; notarized · 12 languages
+          macOS 13+ · Apple Silicon &amp; Intel · Signed &amp; notarized · 12 languages
         </p>
 
         <div className="mb-14">

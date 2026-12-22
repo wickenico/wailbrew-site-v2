@@ -59,7 +59,7 @@ const homeStructuredData = (description, body) => {
         description,
         url: `${SITE_URL}/`,
         applicationCategory: "DeveloperApplication",
-        operatingSystem: "macOS 12.0 or later",
+        operatingSystem: "macOS 13.0 or later",
         softwareRequirements: "Homebrew",
         ...(latestVersion && { softwareVersion: latestVersion }),
         downloadUrl: "https://github.com/wickenico/WailBrew/releases/latest",
