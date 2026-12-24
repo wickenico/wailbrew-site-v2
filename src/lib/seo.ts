@@ -15,7 +15,7 @@ export const pageMeta: Record<string, PageMeta> = {
   "/": {
     title: "WailBrew – Free Homebrew GUI for macOS | Cakebrew Alternative",
     description:
-      "WailBrew is a free, open-source Homebrew GUI for macOS. Install, update and remove formulae, casks and services with a click – native on Apple Silicon and Intel.",
+      "Install, update, discover and organize Homebrew packages with WailBrew, a free, open-source macOS app for Apple Silicon and Intel.",
   },
   "/about": {
     title: "About WailBrew – Open-Source Homebrew GUI for macOS",

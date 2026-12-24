@@ -1,4 +1,15 @@
-import { BellDot, Command, Cpu, FileDown, Languages, Package, RefreshCw, Server, Stethoscope } from "lucide-react";
+import {
+  BellDot,
+  Cpu,
+  FileDown,
+  Languages,
+  Package,
+  RefreshCw,
+  Search,
+  Server,
+  ShieldCheck,
+  Stethoscope,
+} from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const Features = () => {
@@ -33,13 +44,18 @@ export const Features = () => {
     },
     {
       icon: FileDown,
-      title: "Taps & Brewfile export",
-      description: "Tap and untap repositories, and export your setup as a Brewfile to recreate it on your next Mac.",
+      title: "Brewfiles & snapshots",
+      description: "Import and export Brewfiles and use snapshots to keep track of your Homebrew setup.",
     },
     {
-      icon: Command,
-      title: "Command palette",
-      description: "Jump anywhere with keyboard shortcuts. Built for people who like the speed of the terminal.",
+      icon: Search,
+      title: "Discover packages",
+      description: "Explore trending packages and browse your installed apps in list or grid view.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Security overview",
+      description: "Scan your packages for known vulnerabilities and review the results in one place.",
     },
     {
       icon: Cpu,

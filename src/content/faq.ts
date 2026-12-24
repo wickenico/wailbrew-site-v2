@@ -25,12 +25,27 @@ export const faqs: Faq[] = [
   {
     question: "How is WailBrew different from Cakebrew?",
     answer:
-      "WailBrew is an actively maintained, modern alternative to Cakebrew. It adds full cask and Homebrew services management, brew doctor and cleanup, a localized UI in 12 languages, and light and dark mode.",
+      "Both provide a graphical interface for Homebrew. Cakebrew focuses on formula management; WailBrew also includes casks, services, diagnostics and package discovery. Both projects offer localized interfaces.",
   },
   {
     question: "Is it safe to manage packages with WailBrew?",
     answer:
       "WailBrew doesn't reinvent anything – it runs the official brew command line tool for every action. Session logging shows exactly which commands were executed, and the app is signed and notarized by Apple.",
+  },
+  {
+    question: "Can I back up or restore my Homebrew setup?",
+    answer:
+      "WailBrew supports Brewfile export and import with a preview and confirmation. You can also create named or timestamped snapshots of your setup.",
+  },
+  {
+    question: "Does WailBrew send my data over the network?",
+    answer:
+      "Homebrew operations and optional features such as security scans can contact external services. Settings, favorites, snapshots and session logs remain local; the Report a Bug action opens GitHub with diagnostic information in the URL.",
+  },
+  {
+    question: "What happens to my settings when I upgrade to WailBrew 1.0?",
+    answer:
+      "Version 1.0 is being prepared. On a normal upgrade using the same application identity, existing settings, favorites, preferences and the selected configuration location are intended to remain in place. Existing timestamped Brewfile snapshots remain readable. Back up your configuration and snapshots before upgrading; downgrading may not preserve newer settings.",
   },
   {
     question: "How do I uninstall WailBrew?",

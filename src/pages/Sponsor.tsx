@@ -16,7 +16,7 @@ const costs = [
   {
     icon: Wrench,
     title: "Time for new features",
-    text: "Brewfile import, native notifications and faster large package lists are next on the roadmap.",
+    text: "Your support helps fund ongoing improvements, new features and maintenance.",
   },
   {
     icon: Languages,

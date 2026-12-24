@@ -408,9 +408,25 @@ export const guideArticles: Record<string, ReactNode> = {
 
       <InWailBrew>
         <p>
-          Export your whole setup as a Brewfile with one click. WailBrew runs <code>brew bundle dump</code> for you.
+          Export your setup as a Brewfile, or import an existing one and review the preview before confirming. You can
+          also create named or timestamped snapshots to keep a record of your setup.
         </p>
       </InWailBrew>
+
+      <h2>Preparing for WailBrew 1.0</h2>
+      <p>
+        Version 1.0 is not released yet. Before upgrading, copy your active configuration file and its neighboring{" "}
+        <code>snapshots</code> folder. WailBrew records a selected location in{" "}
+        <code>~/Library/Application Support/WailBrew/config-location.json</code>. An environment override using{" "}
+        <code>WAILBREW_CONFIG_FILE</code> takes precedence. Otherwise, WailBrew checks for an existing XDG configuration
+        and then <code>~/.wailbrew/config.json</code>.
+      </p>
+      <p>
+        A normal upgrade using the same app identity is intended to retain settings, favorites and preferences. Existing
+        timestamped snapshots remain readable as Brewfiles. To restore packages, import a Brewfile in WailBrew and
+        review the preview before confirming, or use the Homebrew command above. Brewfiles do not restore application
+        settings or package data. Downgrading may not preserve newer settings.
+      </p>
 
       <p>
         Before exporting, it's a good moment to{" "}

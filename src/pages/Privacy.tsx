@@ -7,7 +7,7 @@ const Privacy = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const lastUpdated = "November 2026";
+  const lastUpdated = "December 2026";
 
   return (
     <div className="min-h-screen bg-background">
@@ -31,6 +31,17 @@ const Privacy = () => {
                 information when you visit our website at <span className="text-primary">wailbrew.app</span> (the
                 "Site"). We are committed to protecting your privacy in accordance with the General Data Protection
                 Regulation (GDPR) and applicable German data protection law (BDSG).
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-xl font-semibold text-foreground mb-3">Desktop app network access</h2>
+              <p>
+                The desktop app uses network services separately from this website. Homebrew may contact its API, tap
+                repositories and package download hosts. Update checks and package discovery may also use network
+                services; requested security scans may contact OSV.dev through Homebrew. Settings, favorites, snapshots
+                and session logs are stored locally. The Report a Bug action opens GitHub with diagnostic information in
+                the URL, including a log excerpt; review it for sensitive information before submitting.
               </p>
             </section>
 

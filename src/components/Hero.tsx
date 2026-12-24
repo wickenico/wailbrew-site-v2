@@ -96,13 +96,11 @@ export const Hero = () => {
 
         <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
           <span className="sr-only">WailBrew – </span>
-          The <span className="bg-gradient-primary bg-clip-text text-transparent">Homebrew GUI</span>
-          <br className="hidden sm:block" /> for your Mac
+          Homebrew, <span className="bg-gradient-primary bg-clip-text text-transparent">made simple.</span>
         </h1>
 
         <p className="text-lg md:text-xl text-foreground/80 mb-10 max-w-2xl mx-auto leading-relaxed">
-          WailBrew lets you install, update and clean up formulae, casks and services without memorizing a single{" "}
-          <code className="font-mono text-accent">brew</code> command. Native on Apple Silicon and Intel.
+          Install, update, discover and organize your Homebrew packages — all in one free, open-source macOS app.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-xs sm:max-w-none mx-auto mb-8">
@@ -144,7 +142,9 @@ export const Hero = () => {
               }`}
             >
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-              <span className="hidden sm:inline text-xs font-medium">{copied ? "Copied!" : "Copy"}</span>
+              <span className="hidden sm:inline-block w-12 text-center text-xs font-medium">
+                {copied ? "Copied!" : "Copy"}
+              </span>
             </Button>
           </div>
         </div>
