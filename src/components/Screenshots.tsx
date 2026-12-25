@@ -1,55 +1,87 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useRef } from "react";
-import screenshotMain from "@/assets/Screenshot.webp";
-import screenshotCasks from "@/assets/screenshot-casks.webp";
-import screenshotDoctor from "@/assets/screenshot-doctor.webp";
-import screenshotLight from "@/assets/screenshot-light.webp";
-import screenshotServices from "@/assets/screenshot-services.webp";
+import { useRef, useState } from "react";
+import casksDark from "@/assets/1.0/casks-dark.webp";
+import casksLight from "@/assets/1.0/casks-light.webp";
+import dashboardDark from "@/assets/1.0/dashboard-dark.webp";
+import dashboardLight from "@/assets/1.0/dashboard-light.webp";
+import installedDark from "@/assets/1.0/installed-dark.webp";
+import installedLight from "@/assets/1.0/installed-light.webp";
+import outdatedDark from "@/assets/1.0/outdated-dark.webp";
+import packageInspectorDark from "@/assets/1.0/package-inspector-dark.webp";
+import securityDark from "@/assets/1.0/security-dark.webp";
+import settingsDark from "@/assets/1.0/settings-dark.webp";
+import trendingDark from "@/assets/1.0/trending-dark.webp";
 import { Button } from "@/components/ui/button";
 
 const screenshots = [
   {
-    src: screenshotMain,
-    alt: "WailBrew showing installed Homebrew formulae with versions, sizes and package details",
-    caption: "All installed formulae at a glance, with sizes, dependencies and download stats.",
+    src: dashboardDark,
+    alt: "WailBrew dashboard showing installed packages, updates and library statistics in dark mode",
+    caption: "Dashboard — see your Homebrew library and available updates at a glance.",
   },
   {
-    src: screenshotCasks,
-    alt: "WailBrew casks view for managing Mac apps installed with Homebrew",
-    caption: "Manage Mac apps installed as casks, and pin them to block unwanted updates.",
+    src: installedDark,
+    alt: "Installed Homebrew formulae with versions, sizes and package actions in dark mode",
+    caption: "Installed formulae — search, filter and manage your packages.",
   },
   {
-    src: screenshotServices,
-    alt: "WailBrew services view for starting and stopping Homebrew services",
-    caption: "Start, stop and restart Homebrew services without launchctl or the terminal.",
+    src: casksDark,
+    alt: "Installed Homebrew casks in grid view with app icons in dark mode",
+    caption: "Installed casks — browse your Mac apps in a visual grid.",
   },
   {
-    src: screenshotDoctor,
-    alt: "WailBrew running brew doctor to diagnose Homebrew issues",
-    caption: "Run brew doctor and fix problems before they break your setup.",
+    src: outdatedDark,
+    alt: "Outdated packages with installed and latest versions and bulk update selection",
+    caption: "Updates — review available versions and select packages to upgrade.",
   },
   {
-    src: screenshotLight,
-    alt: "WailBrew Homebrew GUI in light mode",
-    caption: "Light or dark: WailBrew follows your macOS appearance.",
+    src: packageInspectorDark,
+    alt: "Node.js package inspector with version, license, aliases and dependencies",
+    caption: "Package Inspector — explore detailed package information and dependencies.",
+  },
+  {
+    src: trendingDark,
+    alt: "Trending Homebrew formulae ranked by installation count",
+    caption: "Trending — discover popular packages from Homebrew's public analytics.",
+  },
+  {
+    src: securityDark,
+    alt: "Security scan with vulnerability findings, severity filters and an incomplete-scan warning",
+    caption: "Security — review known vulnerability findings and scan coverage.",
+  },
+  {
+    src: settingsDark,
+    alt: "WailBrew general settings with appearance, language, startup behavior and system information",
+    caption: "Settings — personalize appearance, language and startup behavior.",
+  },
+  {
+    src: dashboardLight,
+    alt: "WailBrew dashboard in light mode",
+    caption: "Dashboard in light mode.",
+  },
+  {
+    src: installedLight,
+    alt: "Installed Homebrew formulae in light mode",
+    caption: "Installed formulae in light mode.",
+  },
+  {
+    src: casksLight,
+    alt: "Installed Homebrew casks in grid view in light mode",
+    caption: "Installed casks in light mode.",
   },
 ];
 
 export const Screenshots = () => {
   const trackRef = useRef<HTMLElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const scroll = (direction: 1 | -1) => {
     const track = trackRef.current;
     if (!track) return;
-    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
-    const atStart = track.scrollLeft <= 0;
-    if (direction === 1 && atEnd) {
-      track.scrollTo({ left: 0, behavior: "smooth" });
-    } else if (direction === -1 && atStart) {
-      track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
-    } else {
-      track.scrollBy({ left: direction * track.clientWidth, behavior: "smooth" });
-    }
+    const index = Math.round(track.scrollLeft / track.clientWidth);
+    const next = (index + direction + screenshots.length) % screenshots.length;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollTo({ left: next * track.clientWidth, behavior: reduceMotion ? "instant" : "smooth" });
   };
 
   return (
@@ -58,7 +90,7 @@ export const Screenshots = () => {
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">See it in action</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Formulae, casks, services and diagnostics, all in one native macOS app.
+            Explore the WailBrew 1.0 interface in dark and light mode.
           </p>
         </div>
 
@@ -69,10 +101,20 @@ export const Screenshots = () => {
             // biome-ignore lint/a11y/noNoninteractiveTabindex: the scroll container must be focusable for arrow-key navigation
             tabIndex={0}
             onKeyDown={(event) => {
-              if (event.key === "ArrowRight") scroll(1);
-              if (event.key === "ArrowLeft") scroll(-1);
+              if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+                event.preventDefault();
+                scroll(event.key === "ArrowRight" ? 1 : -1);
+              }
             }}
-            className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none"
+            onScroll={(event) => {
+              const track = event.currentTarget;
+              if (track.clientWidth > 0) {
+                setActiveIndex(
+                  Math.max(0, Math.min(screenshots.length - 1, Math.round(track.scrollLeft / track.clientWidth))),
+                );
+              }
+            }}
+            className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-primary"
           >
             {screenshots.map((screenshot) => (
               <figure key={screenshot.alt} className="w-full shrink-0 snap-center">
@@ -81,9 +123,9 @@ export const Screenshots = () => {
                   alt={screenshot.alt}
                   loading="lazy"
                   decoding="async"
-                  width={3200}
-                  height={2000}
-                  className="w-full h-auto rounded-xl border border-border"
+                  width={1545}
+                  height={993}
+                  className="w-full h-auto"
                 />
                 <figcaption className="mt-5 text-center text-base text-muted-foreground">
                   {screenshot.caption}
@@ -109,6 +151,9 @@ export const Screenshots = () => {
           >
             <ArrowRight className="h-4 w-4" />
           </Button>
+          <p aria-live="polite" className="mt-3 text-center text-sm text-muted-foreground tabular-nums">
+            {activeIndex + 1} / {screenshots.length}
+          </p>
         </div>
       </div>
     </section>

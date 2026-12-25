@@ -1,8 +1,6 @@
 import { Check, Copy, Download, Star } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import demoMp4 from "@/assets/demo.mp4";
-import demoWebm from "@/assets/demo.webm";
-import demoPoster from "@/assets/demo-poster.jpg";
+import { useEffect, useState } from "react";
+import dashboardDark from "@/assets/1.0/dashboard-dark.webp";
 import logo from "@/assets/logo.webp";
 import { GithubIcon } from "@/components/icons/GithubIcon";
 import { Badge } from "@/components/ui/badge";
@@ -26,17 +24,7 @@ export const Hero = () => {
   const [copied, setCopied] = useState(false);
   const [stars, setStars] = useState<string | null>(null);
   const [version, setVersion] = useState<string | null>(null);
-  const [showVideoControls, setShowVideoControls] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const installCommand = "brew install --cask wailbrew";
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setShowVideoControls(true);
-      return;
-    }
-    videoRef.current?.play().catch(() => setShowVideoControls(true));
-  }, []);
 
   useEffect(() => {
     const fetchGitHubStats = async () => {
@@ -154,21 +142,14 @@ export const Hero = () => {
         </p>
 
         <div className="mb-14">
-          <video
-            ref={videoRef}
-            controls={showVideoControls}
-            muted
-            loop
-            playsInline
-            poster={demoPoster}
-            width={720}
-            height={450}
-            aria-label="WailBrew demo: browsing, installing and upgrading Homebrew packages"
-            className="max-w-3xl mx-auto w-full h-auto rounded-xl shadow-2xl border border-border"
-          >
-            <source src={demoWebm} type="video/webm" />
-            <source src={demoMp4} type="video/mp4" />
-          </video>
+          <img
+            src={dashboardDark}
+            alt="WailBrew 1.0 dashboard with installed package counts, available updates and Homebrew library statistics"
+            width={1545}
+            height={993}
+            fetchPriority="high"
+            className="max-w-4xl mx-auto w-full h-auto"
+          />
         </div>
 
         <div>
