@@ -24,13 +24,7 @@ const setMeta = (html, attr, key, value) => {
 
 const latestVersion = releases[0]?.version ?? null;
 
-const DEMO_VIDEO_UPLOAD_DATE = "2026-09-05";
-
-const homeStructuredData = (description, body) => {
-  const assetUrl = (pattern) => {
-    const match = body.match(pattern);
-    return match ? `${SITE_URL}${match[1]}` : undefined;
-  };
+const homeStructuredData = (description) => {
   const author = { "@id": `${SITE_URL}/#author` };
 
   return {
@@ -78,15 +72,6 @@ const homeStructuredData = (description, body) => {
           "https://alternativeto.net/software/wailbrew/about/",
           "https://www.reddit.com/r/WailBrew",
         ],
-      },
-      {
-        "@type": "VideoObject",
-        name: "WailBrew demo",
-        description: "Browsing, installing and upgrading Homebrew packages with WailBrew on macOS.",
-        thumbnailUrl: assetUrl(/poster="([^"]+)"/),
-        contentUrl: assetUrl(/<source src="([^"]+\.mp4)"/),
-        uploadDate: DEMO_VIDEO_UPLOAD_DATE,
-        duration: "PT20S",
       },
       {
         "@type": "FAQPage",
@@ -188,7 +173,7 @@ const renderPage = async (route, { notFound = false } = {}) => {
     headExtras = '<meta name="robots" content="noindex" />';
     html = html.replace(/\s*<link rel="canonical" href="[^"]*" \/>/, "");
   } else if (route === "/") {
-    headExtras = jsonLdScript(homeStructuredData(description, body));
+    headExtras = jsonLdScript(homeStructuredData(description));
   } else {
     const graph = [guideArticle(route), breadcrumbList(route, title)].filter(Boolean);
     headExtras = jsonLdScript({ "@context": "https://schema.org", "@graph": graph });

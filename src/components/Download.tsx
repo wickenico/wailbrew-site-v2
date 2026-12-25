@@ -31,7 +31,7 @@ export const Download = () => {
               <div className="w-12 h-12 rounded-lg bg-gradient-primary flex items-center justify-center mb-4">
                 <DownloadIcon className="w-6 h-6 text-white" />
               </div>
-              <CardTitle className="text-xl">Direct Download</CardTitle>
+              <CardTitle className="text-xl">Download from GitHub</CardTitle>
               <CardDescription className="text-base">
                 Get the latest stable release with all features included. Perfect for most users who want a simple
                 installation.
@@ -49,7 +49,7 @@ export const Download = () => {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">macOS</span>
-                  <span className="font-medium">12.0+</span>
+                  <span className="font-medium">13.0+</span>
                 </div>
               </div>
               <Button
@@ -61,7 +61,7 @@ export const Download = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Download for macOS
+                  View releases on GitHub
                 </a>
               </Button>
             </CardContent>
