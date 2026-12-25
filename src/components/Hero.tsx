@@ -84,11 +84,12 @@ export const Hero = () => {
 
         <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
           <span className="sr-only">WailBrew – </span>
-          Homebrew, <span className="bg-gradient-primary bg-clip-text text-transparent">made simple.</span>
+          The Homebrew GUI <span className="bg-gradient-primary bg-clip-text text-transparent">for macOS.</span>
         </h1>
 
         <p className="text-lg md:text-xl text-foreground/80 mb-10 max-w-2xl mx-auto leading-relaxed">
-          Install, update, discover and organize your Homebrew packages — all in one free, open-source macOS app.
+          WailBrew is a free, open-source app to discover, install and update Homebrew formulae and casks without
+          memorizing terminal commands.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-xs sm:max-w-none mx-auto mb-8">
